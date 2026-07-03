@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>အမှောင်ကိုခွင်း ဘီးနှစ်စင်းနဲ့ ရတနာဂီရိရိုဒ်ဒါး - Character Showcase</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070a13;
+            --bg-gradient: radial-gradient(circle at 50% 0%, #151a30 0%, #070a13 100%);
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-dark);
+            background-image: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Glows */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(239, 68, 68, 0.12);
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: 20%;
+            right: 10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(56, 189, 248, 0.12);
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Hero Banner Styling */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            max-width: 960px;
+            height: 380px;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: flex-end;
+            z-index: 2;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            background-color: #0f172a;
+        }
+
+        .hero-banner img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(7, 10, 19, 0.95) 20%, rgba(7, 10, 19, 0.4) 60%, transparent 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 2.5rem;
+            width: 100%;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fbbf24;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 40%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.3;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        /* Grid Layout */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            max-width: 960px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        /* Glassmorphic Card Styling */
+        .char-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .char-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .char-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Character Specific Glows on Hover */
+        .card-kohtet:hover {
+            border-color: rgba(239, 68, 68, 0.3);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 
+                        0 0 50px -10px rgba(239, 68, 68, 0.15);
+        }
+
+        .card-phoekyaw:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 
+                        0 0 50px -10px rgba(56, 189, 248, 0.15);
+        }
+
+        .char-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Image Container */
+        .img-container {
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
+            position: relative;
+            background-color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Card Image Overlay Gradient */
+        .img-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+            z-index: 2;
+        }
+
+        .char-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+
+        .char-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Badges / Tags */
+        .tag-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Dynamic Badge Themes */
+        .tag-hunter {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .tag-combat {
+            background: rgba(245, 158, 11, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .tag-mystic {
+            background: rgba(168, 85, 247, 0.1);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .tag-tech {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        /* Content Styling */
+        .card-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            z-index: 2;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.5) 0%, rgba(7, 10, 19, 0.9) 100%);
+        }
+
+        .char-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .char-card h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Dot Glows */
+        .card-kohtet h3::before {
+            background-color: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+        }
+
+        .card-phoekyaw h3::before {
+            background-color: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+        }
+
+        .char-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .btn-ko-htet {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-ko-htet:hover {
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-phoe-kyaw {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-phoe-kyaw:hover {
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Fallback Image Placeholder */
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: var(--text-secondary);
+            gap: 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 1.5rem;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .placeholder-icon {
+            opacity: 0.4;
+            transition: transform 0.3s ease;
+        }
+
+        .char-card:hover .placeholder-icon {
+            transform: translateY(-5px) scale(1.05);
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 2rem 1rem;
+            }
+            .hero-banner {
+                height: 300px;
+                margin-bottom: 2rem;
+            }
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            .hero-content {
+                padding: 1.5rem;
+            }
+            .char-grid {
+                gap: 2rem;
+            }
+            .img-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Banner (Cover Image) -->
+    <div class="hero-banner">
+        <img src="cover.jpg" alt="အမှောင်ကိုခွင်း ဘီးနှစ်စင်းနဲ့ ရတနာဂီရိရိုဒ်ဒါး" onerror="this.style.display='none';">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle">Written by Thway Phy Khant</span>
+            <h1 class="hero-title">အမှောင်ကိုခွင်း ဘီးနှစ်စင်းနဲ့ ရတနာဂီရိရိုဒ်ဒါး</h1>
+            <p class="hero-description">ဆန်းကြယ်လှသော စွမ်းရည်ထူးကိုယ်စီဖြင့် အမှောင်ထု၏ရန်သူများကို ရင်ဆိုင်တိုက်ဖျက်နေသည့် အဓိက ဇာတ်ကောင်များ</p>
+        </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="char-grid">
+
+        <!-- Ko Htet Card -->
+        <div class="char-card card-kohtet">
+            <div class="img-container">
+                <img src="kohtet.png" alt="ကိုထက်" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="image-placeholder">
+                    <svg class="placeholder-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <span>ကိုထက် ၏ ပုံရိပ်</span>
+                    <span style="font-size:0.8rem; opacity:0.7;">[ kohtet.png မတွေ့ပါ ]</span>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="tag-container">
+                    <span class="tag tag-hunter">ဂမ္ဘီရမုဆိုး</span>
+                    <span class="tag tag-combat">ကိုယ်ခံပညာ</span>
+                </div>
+                <h3>ကိုထက်</h3>
+                <p>အမှောင်လမ်းမတွေကို ဆိုင်ကယ်နဲ့ ခွင်းသူ။ လက်သီးနဲ့ ဓားမြှောင်ကို အားကိုးတဲ့ ဂမ္ဘီရမုဆိုး။</p>
+                <a href="#" class="action-btn btn-ko-htet">
+                    ပရိုဖိုင် အပြည့်အစုံကြည့်ရန် 
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Phoe Kyaw Card -->
+        <div class="char-card card-phoekyaw">
+            <div class="img-container">
+                <img src="phoekyaw.png" alt="ဖိုးကျော်" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="image-placeholder">
+                    <svg class="placeholder-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <span>ဖိုးကျော် ၏ ပုံရိပ်</span>
+                    <span style="font-size:0.8rem; opacity:0.7;">[ phoekyaw.png မတွေ့ပါ ]</span>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="tag-container">
+                    <span class="tag tag-mystic">အင်းဝိဇ္ဇာ</span>
+                    <span class="tag tag-tech">နည်းပညာ</span>
+                </div>
+                <h3>ဖိုးကျော်</h3>
+                <p>နည်းပညာနှင့် အင်းဝိဇ္ဇာကို ပေါင်းစပ်သူ။ အမှောင်ထုကို အင်းကွက်ဖြင့် အနိုင်ယူသူ။</p>
+                <a href="#" class="action-btn btn-phoe-kyaw">
+                    ပရိုဖိုင် အပြည့်အစုံကြည့်ရန် 
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
